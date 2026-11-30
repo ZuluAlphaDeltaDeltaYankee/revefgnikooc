@@ -26,4 +26,4 @@ async function respond(request){
  }
  const response=await fetch(request);return new Response(response.body,{status:response.status,statusText:response.statusText,headers:headers(response.headers)});
 }
-self.addEventListener('fetch',event=>{if(new URL(event.request.url).origin===BASE.origin)event.respondWith(respond(event.request));});
+self.addEventListener('fetch',event=>{if(new URL(event.request.url).origin===BASE.origin)event.respondWith(respond(event.request).catch(()=>fetch(event.request)));});
