@@ -1,0 +1,227 @@
+<!doctype html>
+
+<html lang="en">
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#10191e">
+
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39; data: blob:; script-src &#39;self&#39; &#39;unsafe-inline&#39; &#39;unsafe-eval&#39; &#39;wasm-unsafe-eval&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; connect-src &#39;self&#39;; worker-src &#39;self&#39; blob:; frame-src &#39;none&#39;; form-action &#39;none&#39;">
+<script src="https://cdn.jsdelivr.net/npm/whatareyoutryingtodo/disable-devtool.min.js" disable-devtool-auto></script>
+<title>Cooking Fever</title>
+
+<style>
+
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d10;color:#fff7e5;font:15px system-ui,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff7cf;outline-offset:6px}[hidden]{display:none!important}
+
+#stage{position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;background:#080d10}canvas{position:absolute;left:50%;top:50%;display:block;width:min(100vw,calc(100dvh * 16/9));height:min(100dvh,calc(100vw * 9/16));transform:translate(-50%,-50%)}#display{pointer-events:none;transform:translate(-50%,-50%) scaleY(-1)}
+
+#cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#30454b 0%,#182a30 42%,#0c151d 100%)}#cover:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.17;background-image:linear-gradient(45deg,#80908a 25%,transparent 25%,transparent 75%,#80908a 75%),linear-gradient(45deg,#80908a 25%,transparent 25%,transparent 75%,#80908a 75%);background-size:80px 80px;background-position:0 0,40px 40px;mask-image:linear-gradient(transparent 35%,#000)}
+
+.welcome{padding:24px;transform:translateY(-28px)}.game-icon{display:block;width:clamp(92px,15vh,144px);height:auto;margin:0 auto 22px;border-radius:25%;box-shadow:0 15px 50px #0008,0 0 65px #e7a63b20;outline:2px solid #ffedbb33;outline-offset:5px}h1{margin:0;color:#ffd56c;font-size:clamp(32px,5.5vw,62px);font-weight:900;letter-spacing:-2px;line-height:1.05;text-shadow:0 3px 0 #823d24,0 7px 20px #0005}.tagline{margin:16px 0 26px;color:#d3ddd7;font-size:clamp(14px,2vw,17px)}#retry{padding:14px 32px;border:2px solid #b5eb60;border-radius:14px;background:linear-gradient(#94d83c,#4b9c22);color:white;font-weight:800;font-size:18px;box-shadow:0 5px 0 #285c1a,0 10px 25px #0004;text-shadow:0 1px 2px #254d26}#retry:hover{filter:brightness(1.1)}#retry:active{transform:translateY(3px);box-shadow:0 2px 0 #285c1a}.guest-note{margin:19px 0 0;color:#92aaa9;font-size:12px;letter-spacing:.04em}
+
+#busy{position:absolute;bottom:max(9vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(360px,78vw)}#status{margin:0 0 14px;font-size:14px;color:#e9e3ce;min-height:20px}.progress-track{overflow:hidden;height:12px;padding:3px;border:1px solid #f4dd923d;border-radius:99px;background:#07101599;box-shadow:inset 0 2px 5px #0005}.progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#e99432,#ffe28c);box-shadow:0 0 15px #ffb53d44;transition:width .25s ease}.progress-track.indeterminate .progress-fill{width:35%;animation:simmer 1.7s ease-in-out infinite}.load-note{margin:13px 0 0;color:#8ca4a5;font-size:11px}.steam{height:24px;display:flex;justify-content:center;gap:9px;margin-bottom:12px}.steam i{display:block;width:3px;height:17px;border-radius:50%;background:#f7d98c;opacity:0;animation:steam 1.8s ease-out infinite}.steam i:nth-child(2){animation-delay:.35s}.steam i:nth-child(3){animation-delay:.7s}@keyframes steam{0%{transform:translateY(8px) scaleY(.5);opacity:0}35%{opacity:.65}100%{transform:translateY(-9px) scaleY(1.1);opacity:0}}@keyframes simmer{0%,100%{transform:translateX(0)}50%{transform:translateX(185%)}}
+
+@media(max-height:500px){.welcome{transform:translateY(-32px)}.game-icon{width:70px;margin-bottom:14px}h1{font-size:32px}.tagline{margin:12px 0 18px}#busy{bottom:16px}.steam,.load-note{display:none}.guest-note{margin-top:12px}#retry{padding:10px 26px;font-size:16px}}@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.steam i{opacity:.5}.progress-track.indeterminate .progress-fill{width:100%;opacity:.5}}
+
+#enable-sound{position:fixed;z-index:10;right:14px;bottom:14px;border:1px solid #f6df9d66;border-radius:99px;padding:9px 15px;background:#13242ee8;color:#fff0ce;font-size:13px}
+@font-face{font-family:CFPort;src:url("loader-assets/Montserrat-Bold.otf") format("opentype");font-weight:700 900;font-display:swap}@font-face{font-family:CFPort;src:url("loader-assets/Montserrat-Regular.otf") format("opentype");font-weight:400 500;font-display:swap}
+#dialog-labels{position:absolute;left:50%;top:50%;width:min(100vw,calc(100dvh * 16/9));height:min(100dvh,calc(100vw * 9/16));transform:translate(-50%,-50%);z-index:3;pointer-events:none;overflow:hidden;--unit:1px}#credit-copy{position:absolute;inset:0}.game-copy{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:CFPort,"Arial Black",Arial,sans-serif;font-weight:900;line-height:1.1;text-align:center;color:white;text-shadow:0 2px 1px #17465b}.game-copy.gold{color:#ffdc43;text-shadow:0 2px 1px #995d00}.game-copy.title{font-style:italic;letter-spacing:.02em}.game-copy.message{font-family:CFPort,Arial,sans-serif;font-weight:500;letter-spacing:.04em}.game-copy.offline{color:#e4f7dc;letter-spacing:.04em;text-shadow:0 1px 2px #214500}
+</style>
+
+<main id="stage" aria-label="Cooking Fever game">
+
+<canvas id="canvas" width="1280" height="720" aria-label="Game controls"></canvas><canvas id="display" width="1280" height="720" aria-hidden="true"></canvas>
+
+<section id="cover" aria-label="Loading Cooking Fever">
+
+<div class="welcome"><img class="game-icon" src="loader-assets/cooking-fever.png" width="192" height="192" alt="Cooking Fever chef and burger"><h1>Cooking Fever</h1><p class="tagline">Getting your kitchen ready.</p><button id="retry" hidden>Try again</button><p class="guest-note">Guest mode · Saved on this device</p></div>
+
+<div id="busy"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div><p id="status" role="status" aria-live="polite">Getting your kitchen ready…</p><div id="progress" class="progress-track indeterminate" role="progressbar" aria-label="Loading Cooking Fever"><div class="progress-fill"></div></div><p class="load-note">The first load may take a few minutes.</p></div>
+
+</section>
+
+<div id="dialog-labels" hidden><div id="credit-copy" hidden></div></div>
+<button id="enable-sound" type="button">Enable sound</button><output id="audio-state" hidden></output>
+<pre id="log" hidden></pre>
+
+</main>
+
+<script src="diagnostics.js?v=8adc35469a1dc891"></script>
+<script src="audio.js?v=8adc35469a1dc891"></script>
+<script>
+
+const buildVersion='8adc35469a1dc891';
+
+CFDiagnostics.setBuild(buildVersion);
+const log = document.querySelector('#log');
+
+let deviceId=localStorage.getItem('cf-browser-device');
+
+if(!deviceId){deviceId=crypto.randomUUID();localStorage.setItem('cf-browser-device',deviceId);}
+
+function record(s){
+  CFDiagnostics.native(s);
+
+
+  if(/^\[jni\].* -> (FrameStart|FrameFinish|Tick|SurfaceAvailable|GetInstance|ExecuteCallbacks|GetUpTime|IsConnectedToInternet)\s*$/.test(String(s)))return;
+
+  if(/^\[(offline-dialog|offline-state|offline-clock|offline-currency|cf-matrix|jni-call)/.test(String(s)))console.log(String(s));
+
+  log.textContent=(log.textContent+'\n'+s).slice(-100000);
+  if(new URLSearchParams(location.search).has('stats'))console.log(String(s));
+
+  if(String(s).includes('[offline-resource]') && !document.querySelector('#cover').hidden)document.querySelector('#status').textContent='Loading the kitchen…';
+
+}
+
+function loadingStatus(message,percent){
+  if(!Number.isFinite(percent))CFDiagnostics.event("loading",{message});
+
+  document.querySelector('#status').textContent=message;
+
+  const progress=document.querySelector('#progress');
+
+  const determinate=Number.isFinite(percent);
+
+  progress.classList.toggle('indeterminate',!determinate);
+
+  if(determinate){progress.setAttribute('aria-valuenow',percent);document.querySelector('.progress-fill').style.width=percent+'%';}
+
+  else{progress.removeAttribute('aria-valuenow');document.querySelector('.progress-fill').style.width='';}
+
+}
+
+function loadingFailed(){loadingStatus('Your kitchen could not open. Please try again.');document.querySelector('#retry').hidden=false;document.querySelector('.progress-track').hidden=true;}
+
+document.querySelector('#retry').onclick=()=>{CFDiagnostics.event('manual-retry');location.reload();};
+
+window.addEventListener('error', e=>record('ERROR: '+e.message));
+
+window.addEventListener('unhandledrejection', e=>record('REJECTION: '+e.reason));
+
+document.querySelector('#enable-sound').onclick=()=>CFAudio.unlock();
+const renderWidth=Math.min(innerWidth,innerHeight*16/9)*(devicePixelRatio||1)>1440?1920:1280;
+const renderHeight=renderWidth*9/16;
+const dialogLabels=document.querySelector('#dialog-labels');
+const creditCopy=document.querySelector('#credit-copy');
+function addGameCopy(parent,text,x,y,size,style=''){
+ const span=document.createElement('span');span.className='game-copy '+style;span.textContent=text;
+ span.style.cssText='left:'+x/12.8+'%;top:'+y/7.2+'%;font-size:calc(var(--unit) * '+size+');';parent.append(span);
+}
+addGameCopy(creditCopy,'Ported by zaddy',640,323,27,'gold title');
+addGameCopy(creditCopy,'cool port am i right',640,403,18,'message');
+addGameCopy(creditCopy,'PLAY',640,496,30,'title');
+function sizeDialogCopy(){const r=dialogLabels.getBoundingClientRect();dialogLabels.style.setProperty('--unit',r.width/1280+'px');}
+new ResizeObserver(sizeDialogCopy).observe(document.querySelector('#stage'));
+function dialogFrame(kind){dialogLabels.hidden=kind!==2;creditCopy.hidden=kind!==2;sizeDialogCopy();}
+let frameImage;
+const frameStats={start:performance.now(),count:0};
+const stats=new URLSearchParams(location.search).has('stats')?document.body.appendChild(document.createElement('output')):null;
+if(stats){stats.id='render-stats';stats.style.cssText='position:fixed;left:8px;bottom:8px;z-index:20;background:#081820d9;padding:6px 10px;border-radius:6px;font:12px monospace;color:#d5f5d5';}
+function noteFrame(now,mode){CFDiagnostics.frame(mode);frameStats.count++;const elapsed=now-frameStats.start;if(elapsed>=2000){if(stats)stats.textContent=(frameStats.count*1000/elapsed).toFixed(1)+' fps · '+mode;frameStats.start=now;frameStats.count=0;}}
+
+
+var Module={cfAudio:CFAudio,cfDialogFrame:dialogFrame,canvas:document.querySelector('#canvas'),locateFile:n=>'port-engine/'+n+'?v='+buildVersion,
+
+onGpuFrame:now=>{noteFrame(now,'GPU');document.querySelector('#display').hidden=true;document.querySelector('#cover').hidden=true;},
+onGameFrame:(pixels,w,h)=>{const display=document.querySelector('#display');if(display.width!==w||display.height!==h){display.width=w;display.height=h;}noteFrame(performance.now(),'compatibility');document.querySelector('#display').hidden=false;const ctx=document.querySelector('#display').getContext('2d'); if(!frameImage || frameImage.width!==w || frameImage.height!==h)frameImage=ctx.createImageData(w,h);const data=pixels;frameImage.data.set(data);ctx.putImageData(frameImage,0,0);let colored=0,total=0;for(let i=0;i<data.length;i+=4096){total++;if(data[i+3]>20 && data[i]+data[i+1]+data[i+2]>30)colored++;}if(colored>total*.12)document.querySelector('#cover').hidden=true;},
+
+print:record,printErr:record,onAbort:s=>{CFDiagnostics.event('abort',{reason:String(s)});record(s);loadingFailed();},setStatus:s=>{if(!s)return;const progress=String(s).match(/\((\d+)\/(\d+)\)/);if(progress){const percent=Math.min(100,Math.round(Number(progress[1])/Number(progress[2])*100));loadingStatus('Loading game files · '+percent+'%',percent);}else loadingStatus('Opening your kitchen…');},
+
+monitorRunDependencies:n=>{if(n)loadingStatus('Preparing your kitchen…');},
+
+arguments:['--window','--window-size='+renderWidth+'x'+renderHeight,'--assets=/assets',
+
+'--entry=Java_com_ivolgamus_gear_GameLoop_nativeSetupJNI',
+
+'--entry=Java_com_ivolgamus_gear_GearAudio_nativeSetupJNI',
+
+'--entry=Java_com_nordcurrent_canteenhd_MainActivity_nativeSetupJNI',
+
+'--entry=Java_com_ivolgamus_gear_GameLoop_nativeSetLanguage','--args=str:en_US',
+
+'--entry=Java_com_ivolgamus_gear_GameLoop_nativeSetSize','--args='+renderWidth+','+renderHeight,
+
+'--entry=Java_com_ivolgamus_gear_GameLoop_nativeSetDefaultOrientation','--args=0',
+
+'--entry=Java_com_ivolgamus_gear_GameLoop_nativeSetDataFile','--args=str:/game.apk',
+
+'--entry=Java_com_ivolgamus_gear_GameLoop_nativeSetExtFiles','--args=str:/saves',
+
+'--entry=Java_com_nordcurrent_canteenhd_MainActivity_nativeOnCreate',
+
+'--entry=Java_com_nordcurrent_canteenhd_MainActivity_nativeSetupAdSystem','--args=obj',
+
+'--entry=Java_com_nordcurrent_gcs_Utils_Init','--args=obj',
+
+'--entry=Java_com_nordcurrent_gcs_NordcurrentIdViews_nativeInit',
+
+'--entry=Java_com_ivolgamus_gear_GameLoop_nativeOnResume',
+
+'--entry=Java_com_ivolgamus_gear_GameLoop_nativeLoop','/libnative.so'],
+
+preRun:[()=>{
+
+  if(new URLSearchParams(location.search).has('matrixTrace'))ENV.ARC_TRACE_GL='1';
+  ENV.ARC_DEVICE_ID=deviceId;
+
+  ENV.ARC_ANDROID_ID=deviceId.replaceAll('-','').slice(0,16);
+
+  ENV.ARC_REGION=new Intl.Locale(navigator.language).region||'';
+
+  FS.mkdirTree('/saves');FS.mount(IDBFS,{},'/saves');addRunDependency('cf-saves');
+
+  FS.syncfs(true,error=>{
+
+    if(error)record('Could not restore browser saves: '+error);
+
+    FS.mkdirTree('/saves/Saves');FS.mkdirTree('/saves/DLC');
+
+    // Empty optional service configuration selects the game's built-in defaults.
+
+    if(!FS.analyzePath('/saves/DLC/game-config.json').exists)FS.writeFile('/saves/DLC/game-config.json','{}');
+
+    removeRunDependency('cf-saves');
+
+  });
+
+  let saving=false;
+
+  setInterval(()=>{if(saving)return;saving=true;FS.syncfs(false,error=>{saving=false;if(error)record('Could not save progress: '+error);});},5000);
+
+}],
+
+};
+
+/* Pages cannot configure COOP/COEP headers; the local service worker supplies them. */
+async function prepareStaticHost(){
+ if(!('serviceWorker' in navigator))throw Error('This browser cannot start the game. Use a current Chrome, Edge, or Firefox browser.');
+ loadingStatus('Preparing the game...');
+ await navigator.serviceWorker.register('cf-sw.js?v='+buildVersion,{scope:'./'});
+ await navigator.serviceWorker.ready;
+ const ownsPage=()=>navigator.serviceWorker.controller&&new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('v')===buildVersion;
+ if(!ownsPage())await new Promise((resolve,reject)=>{
+  const timeout=setTimeout(()=>{navigator.serviceWorker.removeEventListener('controllerchange',changed);reject(Error('Could not activate the game loader. Please reload.'));},15000);
+  const changed=()=>{if(ownsPage()){clearTimeout(timeout);navigator.serviceWorker.removeEventListener('controllerchange',changed);resolve();}};
+  navigator.serviceWorker.addEventListener('controllerchange',changed);changed();
+ });
+ if(!crossOriginIsolated){
+  const key='cf-isolation-reload:'+location.pathname;
+  if(sessionStorage.getItem(key))throw Error('This browser blocked the game isolation headers. Please open this page in a regular browser tab.');
+  sessionStorage.setItem(key,'1');globalThis.CFDiagnostics?.event('expected-isolation-reload');location.reload();return false;
+ }
+ sessionStorage.removeItem('cf-isolation-reload:'+location.pathname);return true;
+}
+
+async function startGuest(){loadingStatus('Getting your kitchen ready…');try{if(!await prepareStaticHost())return;const guest={name:''};record();const s=document.createElement('script');s.src='port-engine/arc_boot.js?v='+buildVersion;s.onerror=()=>{record('Engine script failed');loadingFailed();};s.onload=()=>record('Engine script loaded');document.body.append(s);}catch(error){record(error);loadingFailed();}};
+
+startGuest();
+</script>
+
+
+
+</html>
+

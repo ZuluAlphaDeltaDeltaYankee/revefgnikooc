@@ -1,0 +1,175 @@
+{
+  "version": "8adc35469a1dc891",
+  "partBytes": 20000000,
+  "files": {
+    "port-engine/arc_boot.wasm": {
+      "size": 110611337,
+      "type": "application/wasm",
+      "parts": [
+        {
+          "path": "chunks/arc_boot.wasm.000.5795cf2a1f26.part",
+          "size": 20000000,
+          "sha256": "5795cf2a1f268ca977b8f5904baa5def3edae856480dfbad9002bf2380c6b80f"
+        },
+        {
+          "path": "chunks/arc_boot.wasm.001.ac067c723715.part",
+          "size": 20000000,
+          "sha256": "ac067c72371511d3b8990baeacabc1e329bcdec87cd7cbe41a222cffbe0cd1bc"
+        },
+        {
+          "path": "chunks/arc_boot.wasm.002.2886f688980a.part",
+          "size": 20000000,
+          "sha256": "2886f688980a5e7e6477b86e146048f27e8965fb6e06f37292feb7add49327a6"
+        },
+        {
+          "path": "chunks/arc_boot.wasm.003.e4547138e091.part",
+          "size": 20000000,
+          "sha256": "e4547138e091065d10af0d06819b399aa71cdc2279eee54a7ff9392ba07a6a22"
+        },
+        {
+          "path": "chunks/arc_boot.wasm.004.952d77cdd709.part",
+          "size": 20000000,
+          "sha256": "952d77cdd70951378c40c1b31330691077b058b7f0cb6861a79140c2d3179d21"
+        },
+        {
+          "path": "chunks/arc_boot.wasm.005.c3cdc0c9fe82.part",
+          "size": 10611337,
+          "sha256": "c3cdc0c9fe8269e81dc7036a0fff2a05688a11b1a17aebf9f805d0b0d3a9213e"
+        }
+      ],
+      "sha256": "9a26e2473af099e0b27174bdfd5374ea182655a4709dbe4e258ce09ee6071dcc"
+    },
+    "port-engine/arc_boot.data": {
+      "size": 485732284,
+      "type": "application/octet-stream",
+      "parts": [
+        {
+          "path": "chunks/arc_boot.data.000.3c2a8c223c81.part",
+          "size": 20000000,
+          "sha256": "3c2a8c223c81d77b33d700feb4987205c193f876a8ac221527191908ca7b3b7d"
+        },
+        {
+          "path": "chunks/arc_boot.data.001.4c4544fac8ea.part",
+          "size": 20000000,
+          "sha256": "4c4544fac8eaeb46e64425946eeebe2a1008e48daf238b4559b6d8b61d1fd8a5"
+        },
+        {
+          "path": "chunks/arc_boot.data.002.43c8cef00ec2.part",
+          "size": 20000000,
+          "sha256": "43c8cef00ec234f70faf2d01fe65a8ec35843f494c8cbe810629759a777b1e0d"
+        },
+        {
+          "path": "chunks/arc_boot.data.003.477d5ef724f0.part",
+          "size": 20000000,
+          "sha256": "477d5ef724f069fd66dc193759476569f3f0e8c1c7ab549eebf61424fbe16bac"
+        },
+        {
+          "path": "chunks/arc_boot.data.004.ae903e1c48e5.part",
+          "size": 20000000,
+          "sha256": "ae903e1c48e5f76d404db7acc58114dcc93c0a81dc6c54609fa08d337c48968b"
+        },
+        {
+          "path": "chunks/arc_boot.data.005.394184865c17.part",
+          "size": 20000000,
+          "sha256": "394184865c170efff4a38df643453d812f39a3230242de5e388ac50e86a4cb25"
+        },
+        {
+          "path": "chunks/arc_boot.data.006.e5eb63d17053.part",
+          "size": 20000000,
+          "sha256": "e5eb63d17053573bf55add51d5d5e8d47ebd7ae97ed9633a285d972c5b5c7865"
+        },
+        {
+          "path": "chunks/arc_boot.data.007.fc61eab57200.part",
+          "size": 20000000,
+          "sha256": "fc61eab57200ce251e14195c5252b59c28fc0d7b4902a88ee8bfcf64bf893ecf"
+        },
+        {
+          "path": "chunks/arc_boot.data.008.b0ea2b47b6ae.part",
+          "size": 20000000,
+          "sha256": "b0ea2b47b6ae23088d86d80d663fc149741a17bf0644368aed8c3519fcee0c6d"
+        },
+        {
+          "path": "chunks/arc_boot.data.009.1ff1a5a9159c.part",
+          "size": 20000000,
+          "sha256": "1ff1a5a9159cf0c0c116b8f0acc802a3ffe1c8785ce5ba2d40fefdba57dd9422"
+        },
+        {
+          "path": "chunks/arc_boot.data.010.fa9c41d6451a.part",
+          "size": 20000000,
+          "sha256": "fa9c41d6451a432a3eb5d6aad39d8d6bb94242de9505e9cdf795759c00162e9a"
+        },
+        {
+          "path": "chunks/arc_boot.data.011.c4a6e18aad84.part",
+          "size": 20000000,
+          "sha256": "c4a6e18aad8451c937075a7cc2089f1956a61d9fb264783fcfd1fef4cbdbd163"
+        },
+        {
+          "path": "chunks/arc_boot.data.012.a8accb8ecebe.part",
+          "size": 20000000,
+          "sha256": "a8accb8ecebe26a81997e45f9c7b87c9dd29a2bc35bfdb795419751572bfbb45"
+        },
+        {
+          "path": "chunks/arc_boot.data.013.7b7c04320986.part",
+          "size": 20000000,
+          "sha256": "7b7c043209868af6802f54f91b807034baeff671ffabe6d6fb868d5717cc07e8"
+        },
+        {
+          "path": "chunks/arc_boot.data.014.d72f3f9c0ebd.part",
+          "size": 20000000,
+          "sha256": "d72f3f9c0ebd2419f795b37567dd6da5ec4f1fab8c99692f65b3b2718c88cc8c"
+        },
+        {
+          "path": "chunks/arc_boot.data.015.146f6d5f6528.part",
+          "size": 20000000,
+          "sha256": "146f6d5f6528d578fce448832b5b0ef07b73e984408735cf6f5a814b16c1c63b"
+        },
+        {
+          "path": "chunks/arc_boot.data.016.09d869b199fc.part",
+          "size": 20000000,
+          "sha256": "09d869b199fc578f98b509469c6a1351325e15006491936a2740ba5c31fe34c5"
+        },
+        {
+          "path": "chunks/arc_boot.data.017.14a8f6458a98.part",
+          "size": 20000000,
+          "sha256": "14a8f6458a9829debae9c2a0b3f1aecf11c6090a6711d27ac0211a3147cc81ae"
+        },
+        {
+          "path": "chunks/arc_boot.data.018.c0e18f6e3a5a.part",
+          "size": 20000000,
+          "sha256": "c0e18f6e3a5acd17ab40bedff23b70b6e80f73f570599ebe224cc707d068b047"
+        },
+        {
+          "path": "chunks/arc_boot.data.019.0f048c67a9fc.part",
+          "size": 20000000,
+          "sha256": "0f048c67a9fc2700a1850f56a6922b5540ef39a730d13f31390490838ff412a5"
+        },
+        {
+          "path": "chunks/arc_boot.data.020.17e269c6ac55.part",
+          "size": 20000000,
+          "sha256": "17e269c6ac557fe8c66e40a5bf60226c23c5b4a1065a2d3fe663e4ab01e50c7b"
+        },
+        {
+          "path": "chunks/arc_boot.data.021.fa7f949b4952.part",
+          "size": 20000000,
+          "sha256": "fa7f949b4952d484a13b6e4da2207b5d84e525da42b6f6dc545203445504b9e2"
+        },
+        {
+          "path": "chunks/arc_boot.data.022.cdd8c435422d.part",
+          "size": 20000000,
+          "sha256": "cdd8c435422df85fdbf9eff9e1c8fef50e7a602651a6f86c3c6a405fa58fa8ab"
+        },
+        {
+          "path": "chunks/arc_boot.data.023.396932256e28.part",
+          "size": 20000000,
+          "sha256": "396932256e28948ace9aae316b51e7829e00ffc2cd951ab9fde974e42ca8d44b"
+        },
+        {
+          "path": "chunks/arc_boot.data.024.a1bc18ae4026.part",
+          "size": 5732284,
+          "sha256": "a1bc18ae4026bfd5f288c0577d9ac3648bbfb39aab1f1e78edb78be948d3471d"
+        }
+      ],
+      "sha256": "5ce7e0d1d0334f3b5f6ce07445eb57a0a5e32d345cc679783ec6655153340fcc"
+    }
+  }
+}
