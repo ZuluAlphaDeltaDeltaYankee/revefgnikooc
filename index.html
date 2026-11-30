@@ -94,7 +94,7 @@ function loadingStatus(message,percent){
 
 }
 
-function loadingFailed(){loadingStatus('The game couldn't start. Please try again.');document.querySelector('#retry').hidden=false;document.querySelector('.progress-track').hidden=true;}
+function loadingFailed(){loadingStatus('The game could not start. Please try again.');document.querySelector('#retry').hidden=false;document.querySelector('.progress-track').hidden=true;}
 
 document.querySelector('#retry').onclick=()=>{CFDiagnostics.event('manual-retry');location.reload();};
 
