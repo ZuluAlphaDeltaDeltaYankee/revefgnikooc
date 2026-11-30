@@ -37,9 +37,9 @@
 
 <section id="cover" aria-label="Loading Cooking Fever">
 
-<div class="welcome"><img class="game-icon" src="loader-assets/cooking-fever.png" width="192" height="192" alt="Cooking Fever chef and burger"><h1>Cooking Fever</h1><p class="tagline">Getting your kitchen ready.</p><button id="retry" hidden>Try again</button><p class="guest-note">Guest mode · Saved on this device</p></div>
+<div class="welcome"><img class="game-icon" src="loader-assets/cooking-fever.png" width="192" height="192" alt="Cooking Fever chef and burger"><h1>Cooking Fever</h1><p class="tagline"></p><button id="retry" hidden>Try again</button><p class="guest-note"></p></div>
 
-<div id="busy"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div><p id="status" role="status" aria-live="polite">Getting your kitchen ready…</p><div id="progress" class="progress-track indeterminate" role="progressbar" aria-label="Loading Cooking Fever"><div class="progress-fill"></div></div><p class="load-note">The first load may take a few minutes.</p></div>
+<div id="busy"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div><p id="status" role="status" aria-live="polite">Getting the game ready…</p><div id="progress" class="progress-track indeterminate" role="progressbar" aria-label="Loading Cooking Fever"><div class="progress-fill"></div></div><p class="load-note">The first load may take a few minutes.</p></div>
 
 </section>
 
@@ -94,7 +94,7 @@ function loadingStatus(message,percent){
 
 }
 
-function loadingFailed(){loadingStatus('Your kitchen could not open. Please try again.');document.querySelector('#retry').hidden=false;document.querySelector('.progress-track').hidden=true;}
+function loadingFailed(){loadingStatus('The game couldn't start. Please try again.');document.querySelector('#retry').hidden=false;document.querySelector('.progress-track').hidden=true;}
 
 document.querySelector('#retry').onclick=()=>{CFDiagnostics.event('manual-retry');location.reload();};
 
@@ -129,7 +129,7 @@ var Module={cfAudio:CFAudio,cfDialogFrame:dialogFrame,canvas:document.querySelec
 onGpuFrame:now=>{noteFrame(now,'GPU');document.querySelector('#display').hidden=true;document.querySelector('#cover').hidden=true;},
 onGameFrame:(pixels,w,h)=>{const display=document.querySelector('#display');if(display.width!==w||display.height!==h){display.width=w;display.height=h;}noteFrame(performance.now(),'compatibility');document.querySelector('#display').hidden=false;const ctx=document.querySelector('#display').getContext('2d'); if(!frameImage || frameImage.width!==w || frameImage.height!==h)frameImage=ctx.createImageData(w,h);const data=pixels;frameImage.data.set(data);ctx.putImageData(frameImage,0,0);let colored=0,total=0;for(let i=0;i<data.length;i+=4096){total++;if(data[i+3]>20 && data[i]+data[i+1]+data[i+2]>30)colored++;}if(colored>total*.12)document.querySelector('#cover').hidden=true;},
 
-print:record,printErr:record,onAbort:s=>{CFDiagnostics.event('abort',{reason:String(s)});record(s);loadingFailed();},setStatus:s=>{if(!s)return;const progress=String(s).match(/\((\d+)\/(\d+)\)/);if(progress){const percent=Math.min(100,Math.round(Number(progress[1])/Number(progress[2])*100));loadingStatus('Loading game files · '+percent+'%',percent);}else loadingStatus('Opening your kitchen…');},
+print:record,printErr:record,onAbort:s=>{CFDiagnostics.event('abort',{reason:String(s)});record(s);loadingFailed();},setStatus:s=>{if(!s)return;const progress=String(s).match(/\((\d+)\/(\d+)\)/);if(progress){const percent=Math.min(100,Math.round(Number(progress[1])/Number(progress[2])*100));loadingStatus('Loading game files · '+percent+'%',percent);}else loadingStatus('Opening the game…');},
 
 monitorRunDependencies:n=>{if(n)loadingStatus('Preparing your kitchen…');},
 
